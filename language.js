@@ -43,7 +43,7 @@
     'Язык сайта': 'Site language',
     'Открыть меню': 'Open menu',
     'Железнодорожная логистика': 'Rail logistics',
-    'ООО РэйлРу': 'RailRu LLC',
+    'ООО «РэйлРу»': 'RailRu LLC',
     'железнодорожная логистика': 'railway logistics',
     'Железнодорожные перевозки': 'Rail freight without',
     'без лишних остановок': 'unnecessary stops',
