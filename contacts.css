@@ -11,7 +11,7 @@
 .contacts-details p,.contacts-details address,.contacts-details a{margin:0;font-size:18px;line-height:24px;letter-spacing:-.36px;font-style:normal}
 .contacts-details address{max-width:491px}
 .contacts-details a:hover{color:var(--accent)}
-.contacts-map{position:relative;align-self:start;aspect-ratio:1;margin-top:90px;background:#d5d5d5}
+.contacts-map{position:relative;align-self:start;width:100%;min-width:0;aspect-ratio:1;margin-top:90px;background:#d5d5d5}
 .contacts-map iframe{display:block;width:100%;height:100%;position:absolute;inset:0;border:0}
 .contacts-map__link{position:absolute;right:16px;bottom:20px;left:16px;width:fit-content;max-width:calc(100% - 32px);margin:auto;padding:14px 18px;background:#fff;box-shadow:0 3px 20px #0002;border-radius:12px;font-size:14px;line-height:20px}
 @media(max-width:1700px){.contacts-main{min-height:1160px}.contacts-copy h1{font-size:56px;line-height:56px}.contacts-details{gap:36px;margin-top:44px}}
