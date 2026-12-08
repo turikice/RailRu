@@ -43,6 +43,8 @@
     'Язык сайта': 'Site language',
     'Открыть меню': 'Open menu',
     'Железнодорожная логистика': 'Rail logistics',
+    'ООО РэйлРу': 'RailRu LLC',
+    'железнодорожная логистика': 'railway logistics',
     'Железнодорожные перевозки': 'Rail freight without',
     'без лишних остановок': 'unnecessary stops',
     'Перевозки по России и международным направлениям: подбираем маршрут и вагоны, организуем отправку и контролируем состав.': 'Domestic and international rail freight: we select routes and railcars, arrange dispatch and monitor your rolling stock.',
