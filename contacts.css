@@ -1,6 +1,6 @@
 .contacts-page .site-header{min-height:92px}
 .contacts-page .site-nav,.contacts-page .languages{color:#fff;background:#0008}
-.contacts-page .site-nav a[aria-current="page"]{color:#c1f577}
+.contacts-page .site-nav a[aria-current="page"]{color:var(--accent)}
 .contacts-page .mobile-nav{color:#fff}
 .contacts-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;min-height:1320px;padding-top:112px;padding-bottom:180px}
 .contacts-copy h1{max-width:533px;margin:24px 0 36px;font-size:64px;line-height:64px;font-weight:600;letter-spacing:-3.2px}
