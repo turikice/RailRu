@@ -18,24 +18,6 @@ mobileNav.querySelectorAll("a").forEach((link) => {
   })
 })
 
-const cargoTapMode = window.matchMedia("(max-width: 900px), (hover: none)")
-let revealedCargoCard = null
-let cargoRevealTimer = null
-document.querySelectorAll(".cargo-card").forEach((card) => {
-  card.addEventListener("click", (event) => {
-    if (!cargoTapMode.matches && event.pointerType !== "touch") return
-    clearTimeout(cargoRevealTimer)
-    if (revealedCargoCard) revealedCargoCard.classList.remove("is-revealed")
-    revealedCargoCard = card
-    card.classList.add("is-revealed")
-    cargoRevealTimer = setTimeout(() => {
-      card.classList.remove("is-revealed")
-      revealedCargoCard = null
-      cargoRevealTimer = null
-    }, 2000)
-  })
-})
-
 const fleetTapMode = window.matchMedia("(max-width: 900px), (hover: none)")
 const fleetTabs = [...document.querySelectorAll(".fleet-tab")]
 const fleetPanel = document.querySelector("#fleet-panel")

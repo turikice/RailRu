@@ -57,6 +57,7 @@
     'РФ и международные': 'domestic & international',
     'Связаться': 'Contact',
     'Мы перевозим': 'We transport',
+    'Логистика для сложных промышленных задач': 'Logistics for complex industrial challenges',
     'Логистика для сложных': 'Logistics for complex',
     'промышленных задач': 'industrial challenges',
     'Берём на себя комплексную организацию перевозки: от выбора вагона и маршрута до контроля местоположения и технического состояния состава.': 'We manage transport end to end: from selecting railcars and routes to tracking locations and monitoring rolling stock condition.',
