@@ -122,9 +122,8 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 .geography-list{width:563px;margin:0;padding:0;list-style:none}
 .geography-list li{display:flex;align-items:center;gap:40px;height:100px;padding:0 24px;border-top:1px solid #0000000d}
 .geography-list li:last-child{border-bottom:1px solid #0000000d}
-.geography-list span{min-width:22px;color:var(--muted);font-size:16px;font-weight:600}
+.geography-list span{min-width:22px;color:var(--accent);font-size:16px;font-weight:600}
 .geography-list strong{font-size:24px;font-weight:500;line-height:28px;letter-spacing:-1.2px}
-.geography-list img{margin-left:auto;width:24px;height:24px}
 .map-viewport{position:absolute;right:0;top:100px;width:975px;height:890px}
 .map-illustration{position:relative;width:1012px;height:628px;transform-origin:top left}
 .map-region{position:absolute;display:block;transform:translate(-50%,-50%);max-width:none}
