@@ -1,10 +1,12 @@
-@font-face{font-family:Inter;src:url("./assets/inter-400.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:Inter;src:url("./assets/inter-600.ttf") format("truetype");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:Candara;src:url("./assets/candara-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:Candara;src:url("./assets/candara-bold.ttf") format("truetype");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:Candara;src:url("./assets/candara-italic.ttf") format("truetype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:Candara;src:url("./assets/candara-bold-italic.ttf") format("truetype");font-weight:700;font-style:italic;font-display:swap}
 :root{--ink:#171717;--muted:#707070;--dark:#262626;--surface:#ebebeb;--accent:#57a50b;--lime:#57a50b}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--surface);color:var(--ink);font-family:Inter,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-button,input{font:inherit}
+body{margin:0;background:var(--surface);color:var(--ink);font-family:Candara,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}
 button{cursor:pointer}
 img{max-width:100%}
 a{color:inherit;text-decoration:none}
@@ -22,6 +24,7 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 .button{display:inline-flex;min-height:68px;align-items:center;justify-content:center;padding:20px 24px;border:1px solid var(--accent);border-radius:24px;font-size:16px;font-weight:600;line-height:20px;letter-spacing:.32px;text-align:center;text-transform:uppercase;white-space:nowrap;transition:transform .2s,filter .2s}
 .button:hover{transform:translateY(-3px);filter:brightness(1.06)}
 .button--lime{background:var(--accent);color:var(--ink)}
+.hero .button--lime{color:#fff}
 
 .hero{position:relative;display:flex;flex-direction:column;height:min(100svh,1080px);min-height:0;overflow:hidden;color:#fff;background:#14211f}
 .hero__background{position:absolute;inset:0;background-image:url("./assets/hero-train-v3.jpg");background-repeat:no-repeat;background-size:1920px 1920px;background-position:center -764px}
