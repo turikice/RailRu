@@ -292,3 +292,11 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 }
 
 [data-contact="officeAddress"],[data-contact="legalAddress"],[data-contact="legalInfo"],.site-footer__address address{white-space:pre-line}
+
+/* Keep the wagon preview beside the selector, below the section introduction. */
+@media (min-width:901px){
+  .fleet__grid{row-gap:0}
+  .fleet__content{grid-column:1;grid-row:1}
+  .fleet-tabs{grid-column:1;grid-row:2}
+  .fleet-visual{grid-column:2;grid-row:2;align-self:stretch;height:auto;min-height:576px;margin-top:0}
+}
