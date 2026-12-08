@@ -47,7 +47,7 @@
     'железнодорожная логистика': 'railway logistics',
     'Железнодорожные перевозки': 'Rail freight without',
     'без лишних остановок': 'unnecessary stops',
-    'Перевозки по России и международным направлениям: подбираем маршрут и вагоны, организуем отправку и контролируем состав.': 'Domestic and international rail freight: we select routes and railcars, arrange dispatch and monitor your rolling stock.',
+    'Перевозки по России и международным направлениям': 'Domestic and international rail freight',
     'Наши возможности': 'Our capabilities',
     'типов подвижного': 'types of',
     'состава': 'rolling stock',
