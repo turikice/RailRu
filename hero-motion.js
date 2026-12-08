@@ -16,7 +16,6 @@
     hero.style.setProperty("--hero-image-shift", `${(progress * bounds.height * travel).toFixed(2)}px`)
     hero.style.setProperty("--hero-scroll-scale", (1 + progress * 0.045).toFixed(4))
     hero.style.setProperty("--hero-copy-shift", `${(-progress * 64).toFixed(2)}px`)
-    hero.style.setProperty("--hero-bottom-shift", `${(-progress * 32).toFixed(2)}px`)
     hero.style.setProperty("--hero-copy-opacity", (1 - fade * fade).toFixed(4))
   }
   const schedule = () => {

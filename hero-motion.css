@@ -2,7 +2,6 @@
   --hero-image-shift:0px;
   --hero-scroll-scale:1;
   --hero-copy-shift:0px;
-  --hero-bottom-shift:0px;
   --hero-copy-opacity:1;
 }
 .hero--animated .hero__background{
@@ -17,19 +16,11 @@
   transform:translate3d(0,var(--hero-copy-shift),0);
   opacity:var(--hero-copy-opacity);
 }
-.hero--animated .hero__bottom{
-  transform:translate3d(0,var(--hero-bottom-shift),0);
-  opacity:var(--hero-copy-opacity);
-}
 .hero--animated .site-header{animation:hero-content-arrive .8s ease-out .08s both}
 .hero--animated .hero__eyebrow{animation:hero-content-arrive .85s cubic-bezier(.22,1,.36,1) .15s both}
 .hero--animated h1{animation:hero-content-arrive 1.15s cubic-bezier(.22,1,.36,1) .28s both}
 .hero--animated .hero__lead{animation:hero-content-arrive 1s cubic-bezier(.22,1,.36,1) .5s both}
-.hero--animated .hero__stat{animation:hero-content-arrive .9s cubic-bezier(.22,1,.36,1) both}
-.hero--animated .hero__stat:nth-child(1){animation-delay:.68s}
-.hero--animated .hero__stat:nth-child(2){animation-delay:.78s}
-.hero--animated .hero__stat:nth-child(3){animation-delay:.88s}
-.hero--animated .hero__bottom .button{animation:hero-content-arrive .95s cubic-bezier(.22,1,.36,1) .85s both}
+.hero--animated .hero__actions .button{animation:hero-content-arrive .95s cubic-bezier(.22,1,.36,1) .85s both}
 .hero--animated .hero__line{animation:hero-rule-arrive 1.2s cubic-bezier(.22,1,.36,1) .65s both;transform-origin:left center}
 .hero--entering .hero__background,.hero--in-view .hero__background{will-change:transform}
 .cargo{position:relative;z-index:4}
@@ -55,9 +46,9 @@
   }
 }
 @media(prefers-reduced-motion:reduce){
-  .hero--animated .hero__background,.hero--animated .hero__content,.hero--animated .hero__bottom,
+  .hero--animated .hero__background,.hero--animated .hero__content,
   .hero--animated .site-header,.hero--animated .hero__eyebrow,.hero--animated h1,
-  .hero--animated .hero__lead,.hero--animated .hero__stat,.hero--animated .hero__bottom .button,
+  .hero--animated .hero__lead,.hero--animated .hero__actions .button,
   .hero--animated .hero__line{
     animation:none!important;opacity:1;translate:none;scale:1;transform:none;will-change:auto;
   }
