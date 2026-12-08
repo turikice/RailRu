@@ -79,54 +79,14 @@ fleetTabs.forEach((tab, index) => {
   })
 })
 
-const serviceTapMode = window.matchMedia("(max-width: 900px), (hover: none)")
-let resetActiveServiceTap = null
 document.querySelectorAll(".service-card").forEach((card) => {
   const fitArt = () => card.style.setProperty("--art-scale", Math.min(1, Math.max(0, card.clientWidth - 32) / 352))
   new ResizeObserver(fitArt).observe(card)
   fitArt()
-  let illustrationTimer = null
-  let playbackTimer = null
-  let tapPlayback = false
-  const showIllustration = () => {
-    if (illustrationTimer !== null || card.classList.contains("is-illustrated")) return
-    card.classList.add("is-expanded")
-    illustrationTimer = setTimeout(() => {
-      illustrationTimer = null
-      card.classList.add("is-illustrated")
-    }, 200)
-  }
-  const resetIllustration = () => {
-    clearTimeout(illustrationTimer)
-    clearTimeout(playbackTimer)
-    illustrationTimer = null
-    playbackTimer = null
-    tapPlayback = false
-    card.classList.remove("is-illustrated", "is-expanded")
-    if (resetActiveServiceTap === resetIllustration) resetActiveServiceTap = null
-  }
   card.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse" && !serviceTapMode.matches) showIllustration()
+    if (event.pointerType === "mouse") card.classList.add("is-playing")
   })
-  card.addEventListener("pointerleave", () => {
-    if (!tapPlayback && !card.matches(":focus-visible")) resetIllustration()
-  })
-  card.addEventListener("focus", () => {
-    if (card.matches(":focus-visible")) showIllustration()
-  })
-  card.addEventListener("blur", () => {
-    if (!tapPlayback && !card.matches(":hover")) resetIllustration()
-  })
-  card.addEventListener("click", (event) => {
-    if (!serviceTapMode.matches && event.pointerType !== "touch") return
-    if (resetActiveServiceTap) resetActiveServiceTap()
-    resetIllustration()
-    tapPlayback = true
-    resetActiveServiceTap = resetIllustration
-    if (event.detail !== 0) card.blur()
-    showIllustration()
-    playbackTimer = setTimeout(resetIllustration, 2200)
-  })
+  card.addEventListener("pointerleave", () => card.classList.remove("is-playing"))
 })
 
 const mapViewport = document.querySelector(".map-viewport")
