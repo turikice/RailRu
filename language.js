@@ -36,6 +36,7 @@
     'Навигация в подвале': 'Footer navigation',
     'Услуги': 'Services',
     'Парк вагонов': 'Railcar fleet',
+    'Лесовозные платформы — вид сбоку и с торца': 'Timber flatcars — side and end views',
     'География': 'Geography',
     'Компания': 'Company',
     'Подвижной состав': 'Rolling stock',

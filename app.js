@@ -22,6 +22,8 @@ const fleetTapMode = window.matchMedia("(max-width: 900px), (hover: none)")
 const fleetTabs = [...document.querySelectorAll(".fleet-tab")]
 const fleetPanel = document.querySelector("#fleet-panel")
 const fleetCount = document.querySelector("#fleet-count")
+const fleetImage = document.querySelector("#fleet-image")
+const fleetDiagramFiles = ["timber", "fitting", "grain", "chip", "gondola", "covered"]
 const fleetMetrics = fleetPanel.querySelectorAll(".fleet-visual__metric")
 const fleetSpecifications = [
   ["66 т / грузоподъёмность", "109 м³ / объём"],
@@ -57,7 +59,9 @@ function selectFleetTab(index) {
   fleetMetrics.forEach((metric, metricIndex) => {
     metric.textContent = (english ? fleetSpecificationsEn : fleetSpecifications)[index][metricIndex]
   })
-  fleetPanel.dispatchEvent(new CustomEvent("fleet:change", { detail: { index } }))
+  fleetImage.src = `./assets/fleet-static/${fleetDiagramFiles[index]}.svg`
+  const name = fleetTabs[index].querySelector("strong").textContent
+  fleetImage.alt = `${name} — ${english ? "side and end views" : "вид сбоку и с торца"}`
 }
 
 fleetTabs.forEach((tab, index) => {
