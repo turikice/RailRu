@@ -57,6 +57,7 @@
     'РФ и международные': 'domestic & international',
     'Связаться': 'Contact',
     'Мы перевозим': 'We transport',
+    'И прочие грузы по запросу': 'Other cargo available on request',
     'Логистика для сложных промышленных задач': 'Logistics for complex industrial challenges',
     'Логистика для сложных': 'Logistics for complex',
     'промышленных задач': 'industrial challenges',
