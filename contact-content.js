@@ -1,22 +1,9 @@
-Promise.resolve({
-  "content": {
-    "title": "Свяжитесь с нами удобным для вас способом",
-    "description": "Берём на себя комплексную организацию перевозки: от выбора вагона и маршрута до контроля местоположения и технического состояния состава.",
-    "phone": "+7 812 241 00 29",
-    "officeAddress": "Санкт-Петербург,\nул. Беринга, 1",
-    "officeAddressEn": "1 Beringa Street\nSt. Petersburg, Russia",
-    "titleEn": "Get in touch in the way that suits you",
-    "descriptionEn": "We manage transport end to end: from selecting railcars and routes to tracking locations and monitoring rolling stock condition.",
-    "companyName": "Общество с ограниченной ответственностью «РЭЙЛРУ»",
-    "companyNameEn": "RailRu Limited Liability Company",
-    "inn": "7801559192",
-    "kpp": "780101001",
-    "ogrn": "1117847458508",
-    "legalAddress": "199406, Санкт-Петербург, вн. тер. г. муниципальный округ Гавань, ул. Беринга, д. 1, литера А, помещ. 48-Н",
-    "legalAddressEn": "1 Beringa Street, building A, premises 48-N, Gavan Municipal District, St. Petersburg, 199406, Russia",
-    "mapCoordinates": "59.9356884, 30.2491797"
-  }
-})
+if (location.protocol !== 'file:') {
+  fetch('/api/contacts', {cache: 'no-store'})
+    .then(response => {
+      if (!response.ok) throw new Error('Contacts unavailable');
+      return response.json();
+    })
     .then(({content}) => {
       const english = document.documentElement.lang === 'en';
       const set = (selector, value) => {
@@ -28,10 +15,13 @@ Promise.resolve({
       set('[data-contact="description"]', localized('description'));
       set('[data-contact="officeAddress"], .site-footer__address address', localized('officeAddress'));
       set('[data-contact="legalAddress"]', localized('legalAddress'));
+      set('[data-contact="companyName"]', localized('companyName'));
+      set('[data-contact="inn"]', `${english ? 'Tax ID (INN)' : 'ИНН'} ${content.inn}`);
+      set('[data-contact="ogrn"]', `${english ? 'Registration number (OGRN)' : 'ОГРН'} ${content.ogrn}`);
       set('[data-contact="legalInfo"]', english
         ? `${content.companyNameEn || 'RailRu Limited Liability Company'}\nTax ID (INN) ${content.inn}\nTax registration code (KPP) ${content.kpp}\nRegistration number (OGRN) ${content.ogrn}`
         : `${content.companyName}\nИНН ${content.inn}\nКПП ${content.kpp}\nОГРН ${content.ogrn}`);
-      set('[data-contact="phone"], .site-footer__contact a', content.phone);
+      set('[data-contact="phone"], .site-footer__contact a[href^="tel:"]', content.phone);
       document.querySelectorAll('a[href^="tel:"]').forEach(el => { el.href = `tel:${content.phone.replace(/[^+\d]/g, '')}`; });
       const map = document.querySelector('.contacts-map iframe');
       if (map && content.mapCoordinates) {
@@ -48,3 +38,4 @@ Promise.resolve({
       }
     })
     .catch(() => { /* Keep the original contact details when the content service is unavailable. */ });
+}

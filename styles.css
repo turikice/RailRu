@@ -301,3 +301,11 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
   .fleet-tabs{grid-column:1;grid-row:2}
   .fleet-visual{grid-column:2;grid-row:2;align-self:stretch;height:auto;min-height:576px;margin-top:0}
 }
+
+.site-footer__contact{gap:40px}
+.site-footer__contact section{display:flex;flex-direction:column;gap:12px}
+.site-footer__credit{position:absolute;right:0;bottom:101px;display:flex;align-items:center;gap:12px;color:#eaeaea;font-size:16px;line-height:20px}
+.site-footer__developer{display:inline-flex;align-items:center;gap:4px}
+.site-footer__developer img{display:block;width:16px;height:16px}
+.site-footer__developer:hover{color:var(--accent)}
+@media(max-width:900px){.site-footer__contact{gap:32px}.site-footer__rule{bottom:116px}.site-footer__copyright{bottom:76px}.site-footer__credit{left:0;right:auto;bottom:32px;font-size:13px}}
