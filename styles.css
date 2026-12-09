@@ -315,3 +315,10 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 @media(max-width:420px){.cargo-grid{grid-template-columns:1fr}}
 
 @media(max-width:420px){.cargo-card:first-child .cargo-card__image{object-position:center 20%}}
+
+/* One green highlight travels around the hero CTA every eight seconds. */
+.hero .button--glow{position:relative;isolation:isolate}
+.button__border-light{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible;pointer-events:none;border-radius:inherit}
+.button__border-light rect{width:calc(100% - 3px);height:calc(100% - 3px);fill:none;stroke:#a4ff35;stroke-width:2.5px;stroke-linecap:round;stroke-dasharray:14 86;filter:drop-shadow(0 0 3px #a4ff35) drop-shadow(0 0 8px #8bff30);opacity:0;animation:hero-button-border-light 8s linear 2s infinite}
+@keyframes hero-button-border-light{0%{stroke-dashoffset:0;opacity:0}3%{opacity:1}28%{stroke-dashoffset:-100;opacity:1}35%,100%{stroke-dashoffset:-100;opacity:0}}
+@media(prefers-reduced-motion:reduce){.button__border-light rect{animation:none;stroke-dasharray:none;opacity:.6;filter:drop-shadow(0 0 3px #a4ff35)}}
