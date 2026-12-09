@@ -83,16 +83,6 @@ fleetTabs.forEach((tab, index) => {
   })
 })
 
-document.querySelectorAll(".service-card").forEach((card) => {
-  const fitArt = () => card.style.setProperty("--art-scale", Math.min(1, Math.max(0, card.clientWidth - 32) / 352))
-  new ResizeObserver(fitArt).observe(card)
-  fitArt()
-  card.addEventListener("pointerenter", (event) => {
-    if (event.pointerType === "mouse") card.classList.add("is-playing")
-  })
-  card.addEventListener("pointerleave", () => card.classList.remove("is-playing"))
-})
-
 const mapViewport = document.querySelector(".map-viewport")
 const mapIllustration = document.querySelector("#map-illustration")
 const scaleMap = () => {

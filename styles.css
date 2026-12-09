@@ -306,3 +306,10 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 .site-footer__developer img{display:block;width:16px;height:16px}
 .site-footer__developer:hover{color:var(--accent)}
 @media(max-width:900px){.site-footer__contact{gap:32px}.site-footer__rule{bottom:116px}.site-footer__copyright{bottom:76px}.site-footer__credit{left:0;right:auto;bottom:32px;font-size:13px}}
+
+/* Combined cargo and service offering. */
+.cargo{min-height:0;padding-bottom:110px}
+.cargo-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(min-width:901px) and (max-width:1150px){.cargo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.cargo-card:nth-child(4){border-left:1px solid #0000001a}.cargo-card:nth-child(n+4){border-top:0}}
+@media(max-width:900px){.cargo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cargo-card:nth-child(odd){border-left:1px solid #0000001a}.cargo-card:last-child{grid-column:1 / -1}.cargo{padding-bottom:72px}}
+@media(max-width:420px){.cargo-grid{grid-template-columns:1fr}.cargo-card:last-child{grid-column:auto}}
