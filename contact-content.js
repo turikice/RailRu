@@ -1,3 +1,7 @@
+// Keep email text tied to its mailto destination, independently of phone updates.
+document.querySelectorAll('[data-contact="email"][href^="mailto:"]').forEach(link => {
+  link.textContent = link.getAttribute('href').slice(7);
+});
 if (location.protocol !== 'file:') {
   fetch('/api/contacts', {cache: 'no-store'})
     .then(response => {
@@ -21,7 +25,7 @@ if (location.protocol !== 'file:') {
       set('[data-contact="legalInfo"]', english
         ? `${content.companyNameEn || 'RailRu Limited Liability Company'}\nTax ID (INN) ${content.inn}\nTax registration code (KPP) ${content.kpp}\nRegistration number (OGRN) ${content.ogrn}`
         : `${content.companyName}\nИНН ${content.inn}\nКПП ${content.kpp}\nОГРН ${content.ogrn}`);
-      set('[data-contact="phone"], .site-footer__contact a[href^="tel:"]', content.phone);
+      set('[data-contact="phone"]', content.phone);
       document.querySelectorAll('a[href^="tel:"]').forEach(el => { el.href = `tel:${content.phone.replace(/[^+\d]/g, '')}`; });
       const map = document.querySelector('.contacts-map iframe');
       if (map && content.mapCoordinates) {
