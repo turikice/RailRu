@@ -27,7 +27,7 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 .hero .button--lime{color:#fff}
 
 .hero{position:relative;display:flex;flex-direction:column;height:min(100svh,1080px);min-height:0;overflow:hidden;color:#fff;background:#14211f}
-.hero__background{position:absolute;inset:0;background-image:url("./assets/hero-train-v3.jpg");background-repeat:no-repeat;background-size:cover;background-position:center 91%}
+.hero__background{position:absolute;inset:0;background-image:url("./assets/hero-diesel-timber-v1.jpg");background-repeat:no-repeat;background-size:cover;background-position:right 91%}
 .hero__shade{position:absolute;inset:0;background:linear-gradient(68.54deg,rgba(0,0,0,.25) 42.7%,transparent 89.6%)}
 .site-header{position:relative;z-index:3;display:flex;flex:none;align-items:flex-start;justify-content:space-between;padding-top:40px}
 .site-header__logo img{display:block;width:67.6px;height:67.6px}
@@ -169,7 +169,7 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 @media(max-width:1700px){
   .container{width:calc(100% - 96px)}
   .cargo-card h3{font-size:clamp(18px,1.5vw,28px);line-height:1.08;letter-spacing:-.8px}
-  .hero__background{background-size:cover;background-position:center 91%}
+  .hero__background{background-size:cover;background-position:right 91%}
   .fleet__grid{grid-template-columns:minmax(420px,37%) minmax(0,1fr);gap:8%}
   .fleet-visual{height:750px}
   .geography__content{width:40%}
@@ -209,7 +209,7 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 @media(max-width:900px){
   .container{width:calc(100% - 40px)}
   .hero{height:100svh}
-  .hero__background{background-size:auto 175%;background-position:right 65%}
+  .hero__background{background-size:auto 100%;background-position:right center}
   .hero__shade{background:linear-gradient(0deg,#0b1014da 0%,#0b101450 55%,#0b101455 100%)}
   .site-header{align-items:center;padding-top:20px}
   .site-header__logo img{width:57.2px;height:57.2px}
