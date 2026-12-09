@@ -109,6 +109,8 @@
     'Зерно, продукция агрокомплекса, сырьё и другие сыпучие грузы в подходящих вагонах.': 'Grain, agricultural products, raw materials and other bulk cargo in suitable railcars.',
     'Отстой вагонов': 'Railcar storage',
     'Предоставляем пути для временного размещения подвижного состава между перевозками.': 'We provide sidings for temporary rolling stock storage between shipments.',
+    'Организуем перевозки грузов в контейнерах на фитинговых платформах по согласованному маршруту.': 'We arrange containerized freight transport on container flatcars along an agreed route.',
+    'Зерно и другая продукция агрокомплекса. Подбираем вагоны под тип груза и способ погрузки.': 'Grain and other agricultural products. We select railcars to suit the cargo and loading method.',
     'Контейнерные перевозки': 'Container transport',
     'Грузы агрокомплекса': 'Agricultural cargo',
     'Отстой подвижного состава': 'Rolling stock storage',
