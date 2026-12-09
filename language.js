@@ -10,9 +10,38 @@
     else url.searchParams.delete('lang');
     return url.href;
   };
+  const scrollKey = 'railru-language-scroll';
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(scrollKey) || 'null');
+    sessionStorage.removeItem(scrollKey);
+    if (saved && saved.url === location.pathname + location.search) {
+      history.scrollRestoration = 'manual';
+      const restorePosition = () => window.scrollTo({left: saved.left, top: saved.top, behavior: 'instant'});
+      requestAnimationFrame(restorePosition);
+      window.addEventListener('pageshow', () => {
+        document.fonts.ready.then(() => requestAnimationFrame(restorePosition));
+      }, {once: true});
+    }
+  } catch { /* Language switching also works when session storage is unavailable. */ }
   document.querySelectorAll('[data-language]').forEach(link => {
     const lang = link.dataset.language;
-    link.href = urlFor(location.href, lang);
+    const target = new URL(urlFor(location.href, lang));
+    target.hash = '';
+    link.href = target.href;
+    link.addEventListener('click', event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      if (lang === language) {
+        event.preventDefault();
+        return;
+      }
+      try {
+        sessionStorage.setItem(scrollKey, JSON.stringify({
+          url: target.pathname + target.search,
+          left: window.scrollX,
+          top: window.scrollY,
+        }));
+      } catch { /* Keep the ordinary language link available. */ }
+    });
     if (lang === language) link.setAttribute('aria-current', 'true');
     else link.removeAttribute('aria-current');
   });
