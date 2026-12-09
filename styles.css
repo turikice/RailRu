@@ -313,3 +313,5 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 @media(max-width:1150px){.cargo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.cargo-card:nth-child(odd){border-left:1px solid #0000001a}.cargo-card:nth-child(n+3){border-top:0}}
 @media(max-width:900px){.cargo{padding-bottom:72px}}
 @media(max-width:420px){.cargo-grid{grid-template-columns:1fr}}
+
+@media(max-width:420px){.cargo-card:first-child .cargo-card__image{object-position:center 20%}}
