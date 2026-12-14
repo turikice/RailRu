@@ -18,7 +18,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(-
 .eyebrow{margin:0;color:var(--accent);font-size:14px;font-weight:600;line-height:18px;letter-spacing:-.28px;text-transform:uppercase}
 .section-rule{display:block;width:80px;height:1px;margin-top:24px}
 h1,h2,h3,p{margin-top:0}
-h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
+h2,.heading-h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
 .section-light{background:var(--surface)}
 .section-dark{background:var(--dark);color:#fff}
 .button{display:inline-flex;min-height:68px;align-items:center;justify-content:center;padding:20px 24px;border:1px solid var(--accent);border-radius:24px;font-size:16px;font-weight:600;line-height:20px;letter-spacing:.32px;text-align:center;text-transform:uppercase;white-space:nowrap;transition:transform .2s,filter .2s}
@@ -181,7 +181,7 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
   .container{width:calc(100% - 64px)}
   .hero h1{font-size:64px;line-height:60px}
   .cargo{min-height:auto;padding:90px 0 100px}
-  .section-intro h2,h2{font-size:52px}
+  .section-intro h2,h2,.heading-h2{font-size:52px}
   .cargo-grid{margin-top:70px}
   .cargo-card{height:460px}
   .cargo-card h3{font-size:22px;line-height:23px}
@@ -232,7 +232,7 @@ h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2px}
   .hero__actions .button{width:100%;min-height:54px}
   .cargo{padding:72px 0 80px}
   .section-intro{display:block}
-  h2,.section-intro h2{font-size:clamp(38px,9vw,52px);line-height:1.02;letter-spacing:-2px}
+  h2,.heading-h2,.section-intro h2{font-size:clamp(38px,9vw,52px);line-height:1.02;letter-spacing:-2px}
   .section-intro>p{max-width:none;width:100%;margin:30px 0 0;font-size:16px;line-height:23px}
   .cargo-grid{grid-template-columns:1fr 1fr;margin-top:45px}
   .cargo-card{height:360px}
