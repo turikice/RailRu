@@ -19,6 +19,7 @@ mobileNav.querySelectorAll("a").forEach((link) => {
 })
 
 const fleetTapMode = window.matchMedia("(max-width: 900px), (hover: none)")
+const fleetReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)")
 const fleetTabs = [...document.querySelectorAll(".fleet-tab")]
 const fleetPanel = document.querySelector("#fleet-panel")
 const fleetCount = document.querySelector("#fleet-count")
@@ -42,6 +43,7 @@ const fleetSpecificationsEn = [
   ["68.5 t / load capacity", "161 m³ / volume"],
 ]
 let selectedFleetIndex = 0
+let fleetImageAnimation
 
 function selectFleetTab(index) {
   if (index === selectedFleetIndex) return
@@ -65,6 +67,13 @@ function selectFleetTab(index) {
   fleetImage.src = `./assets/fleet-static/${fleetDiagramFiles[wagonIndex]}.svg?v=timber-trace6`
   const name = tab.querySelector("strong").textContent
   fleetImage.alt = `${name} — ${english ? "side and end views" : "вид сбоку и с торца"}`
+  fleetImageAnimation?.cancel()
+  if (!fleetReducedMotion.matches) {
+    fleetImageAnimation = fleetImage.animate(
+      [{ opacity: 0.18, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }],
+      { duration: 260, easing: "ease-out" }
+    )
+  }
 }
 
 fleetTabs.forEach((tab, index) => {

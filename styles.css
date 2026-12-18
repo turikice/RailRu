@@ -94,8 +94,17 @@ h2,.heading-h2{font-size:64px;font-weight:600;line-height:1;letter-spacing:-3.2p
 .fleet-tab__number{min-width:22px;color:var(--accent);font-size:16px;font-weight:600;line-height:20px}
 .fleet-tab__copy{display:flex;flex-direction:column}
 .fleet-tab__copy strong{font-size:24px;font-weight:500;line-height:28px;letter-spacing:-1.2px}
-.fleet-tab__copy small{max-height:0;margin-top:0;overflow:hidden;opacity:0;visibility:hidden;color:#eaeaea;font-size:16px;line-height:20px;letter-spacing:-.32px;transition:opacity .2s ease,visibility .2s}
-.fleet-tab.is-active .fleet-tab__copy small{max-height:none;margin-top:12px;opacity:1;visibility:visible}
+.fleet-tab__description{
+  display:grid;
+  grid-template-rows:0fr;
+  margin-top:0;
+  opacity:0;
+  visibility:hidden;
+  transition:grid-template-rows 260ms ease,margin-top 260ms ease,opacity 200ms ease,visibility 260ms;
+}
+.fleet-tab__description small{min-height:0;overflow:hidden;color:#eaeaea;font-size:16px;line-height:20px;letter-spacing:-.32px}
+.fleet-tab.is-active .fleet-tab__description{grid-template-rows:1fr;margin-top:12px;opacity:1;visibility:visible}
+@media(prefers-reduced-motion:reduce){.fleet-tab__description{transition:none}}
 @media(min-width:901px) and (hover:hover){
   .fleet-tab:hover{background:#ffffff08}
 }
