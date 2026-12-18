@@ -64,7 +64,7 @@ function selectFleetTab(index) {
   fleetMetrics.forEach((metric, metricIndex) => {
     metric.textContent = (english ? fleetSpecificationsEn : fleetSpecifications)[wagonIndex][metricIndex]
   })
-  fleetImage.src = `./assets/fleet-static/${fleetDiagramFiles[wagonIndex]}.svg?v=timber-trace6`
+  fleetImage.src = `./assets/fleet-static/${fleetDiagramFiles[wagonIndex]}.svg?v=platform132114`
   const name = tab.querySelector("strong").textContent
   fleetImage.alt = `${name} — ${english ? "side and end views" : "вид сбоку и с торца"}`
   fleetImageAnimation?.cancel()
