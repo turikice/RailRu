@@ -53,14 +53,17 @@ function selectFleetTab(index) {
     tab.setAttribute("aria-selected", String(active))
     tab.tabIndex = active ? 0 : -1
   })
-  const count = `${String(index + 1).padStart(2, "0")}/06`
+  const tab = fleetTabs[index]
+  const wagonIndex = Number(tab.dataset.index)
+  const number = tab.querySelector(".fleet-tab__number").textContent
+  const count = number + "/06"
   fleetCount.textContent = count
-  fleetPanel.setAttribute("aria-labelledby", fleetTabs[index].id)
+  fleetPanel.setAttribute("aria-labelledby", tab.id)
   fleetMetrics.forEach((metric, metricIndex) => {
-    metric.textContent = (english ? fleetSpecificationsEn : fleetSpecifications)[index][metricIndex]
+    metric.textContent = (english ? fleetSpecificationsEn : fleetSpecifications)[wagonIndex][metricIndex]
   })
-  fleetImage.src = `./assets/fleet-static/${fleetDiagramFiles[index]}.svg?v=timber-trace6`
-  const name = fleetTabs[index].querySelector("strong").textContent
+  fleetImage.src = `./assets/fleet-static/${fleetDiagramFiles[wagonIndex]}.svg?v=timber-trace6`
+  const name = tab.querySelector("strong").textContent
   fleetImage.alt = `${name} — ${english ? "side and end views" : "вид сбоку и с торца"}`
 }
 

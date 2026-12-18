@@ -17,7 +17,10 @@ if (location.protocol !== 'file:') {
       const localized = key => content[english ? `${key}En` : key];
       set('[data-contact="title"]', localized('title'));
       set('[data-contact="description"]', localized('description'));
-      set('[data-contact="officeAddress"], .site-footer__address address', localized('officeAddress'));
+      const officeAddress = localized('officeAddress');
+      const singleLineAddress = officeAddress?.replace(/,?\s*\r?\n\s*/g, ', ');
+      set('[data-contact="officeAddress"]', singleLineAddress);
+      set('.site-footer__address address', officeAddress);
       set('[data-contact="legalAddress"]', localized('legalAddress'));
       set('[data-contact="companyName"]', localized('companyName'));
       set('[data-contact="inn"]', `${english ? 'Tax ID (INN)' : 'ИНН'} ${content.inn}`);
@@ -32,13 +35,13 @@ if (location.protocol !== 'file:') {
         const [lat, lon] = content.mapCoordinates.split(',').map(Number);
         if (!Number.isFinite(lat) || !Number.isFinite(lon)) return;
         const params = new URLSearchParams({
-          bbox: [lon - .006, lat - .003, lon + .006, lat + .003].join(','),
+          bbox: [lon - .012, lat - .006, lon + .012, lat + .006].join(','),
           layer: 'mapnik',
           marker: [lat, lon].join(','),
         });
         map.src = `https://www.openstreetmap.org/export/embed.html?${params}`;
-        map.title = `${english ? 'RailRu office' : 'Расположение офиса RailRu'}: ${localized('officeAddress').replaceAll('\n', ', ')}`;
-        document.querySelector('.contacts-map__link').href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=17/${lat}/${lon}`;
+        map.title = `${english ? 'RailRu office' : 'Расположение офиса RailRu'}: ${singleLineAddress}`;
+        document.querySelector('.contacts-map__link').href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=16/${lat}/${lon}`;
       }
     })
     .catch(() => { /* Keep the original contact details when the content service is unavailable. */ });
